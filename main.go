@@ -3,6 +3,7 @@ package main
 import (
 	"Course_Project/db"
 	"Course_Project/routes"
+	"net/http"
 	"os"
 
 	"github.com/gin-gonic/gin"
@@ -11,6 +12,9 @@ import (
 func main() {
 	db.InitDB()
 	server := gin.Default()
+	server.GET("/", func(context *gin.Context) {
+		context.JSON(http.StatusOK, gin.H{"message": "Event Management API is live on Render"})
+	})
 
 	routes.RegisterRoutes(server)
 
